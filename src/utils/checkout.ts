@@ -1,6 +1,7 @@
 // Shared by checkout, profile and cart. The create-order edge function keeps
 // its own copy of these rules — keep the two in sync.
 
+/** Default delivery fee; a product's own delivery_fee overrides it. */
 export const SHIPPING_FEE = 350;
 
 // Matches MAX_QTY_PER_ITEM in the create-order edge function.

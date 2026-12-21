@@ -5,6 +5,8 @@ export interface Cart {
   price: number;
   quantity: number;
   image?: string;
+  /** The product's delivery charge, charged once per order. */
+  delivery_fee: number;
 }
 
 export interface CartStorageItem {

@@ -52,6 +52,7 @@ async function loadSavedCart(): Promise<Cart[] | null> {
         price: product.price,
         image: product.images[0]?.thumb,
         quantity: item.quantity,
+        delivery_fee: product.delivery_fee ?? SHIPPING_FEE,
       },
     ];
   });
@@ -130,6 +131,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
         price: product.price,
         image: product.images[0]?.thumb,
         quantity,
+        delivery_fee: product.delivery_fee ?? SHIPPING_FEE,
       };
       setCart((prev) => [...prev, newItem]);
       setLastAddedCart(newItem);
@@ -169,7 +171,11 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
 
   // --- Compute totals ---
   const total = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
-  const shipping = cart.length > 0 ? SHIPPING_FEE : 0;
+  // Delivery is charged once per order: the highest fee among the items
+  // (the cart holds one product today). Must match create-order.
+  const shipping = cart.length > 0
+    ? Math.max(...cart.map((i) => i.delivery_fee ?? SHIPPING_FEE))
+    : 0;
   const totalCart = cart.reduce((sum, i) => sum + i.quantity, 0);
 
   return (

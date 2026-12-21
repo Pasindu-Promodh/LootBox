@@ -26,8 +26,11 @@ export interface ProductRow {
   stock?: number | null;
   /** Hidden from the storefront (supabase-sql/hidden_products.sql). */
   hidden?: boolean;
+  /** Delivery charge for this product (supabase-sql/delivery_fee.sql). */
+  delivery_fee?: number | string | null;
 }
 
+/** Default delivery fee, used when a product has none. */
 export const SHIPPING_FEE = 350;
 export const MAX_LINE_ITEMS = 20;
 export const MAX_QTY_PER_ITEM = 10;
@@ -123,6 +126,7 @@ export function priceOrder(items: CartItem[], products: ProductRow[]) {
   let subtotal = 0;
   let preDiscountSubtotal = 0;
   let profit = 0;
+  let shipping = 0;
 
   const verifiedItems = items.map((item) => {
     const product = products.find((p) => p.id === item.product_id);
@@ -141,6 +145,8 @@ export function priceOrder(items: CartItem[], products: ProductRow[]) {
     const originalPrice = Number(product.original_price);
     const preDiscountPrice = Number(product.pre_discount_price);
     const price = Number(product.price);
+    // Delivery is charged once per order: the highest fee in the cart.
+    shipping = Math.max(shipping, Number(product.delivery_fee ?? SHIPPING_FEE) || SHIPPING_FEE);
 
     preDiscountSubtotal += preDiscountPrice * item.qty;
     subtotal += price * item.qty;
@@ -164,8 +170,8 @@ export function priceOrder(items: CartItem[], products: ProductRow[]) {
     subtotal,
     preDiscountSubtotal,
     discount: preDiscountSubtotal - subtotal,
-    shipping: SHIPPING_FEE,
-    total: subtotal + SHIPPING_FEE,
+    shipping,
+    total: subtotal + shipping,
     profit,
   };
 }

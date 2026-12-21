@@ -17,4 +17,6 @@ export type Product = {
   on_sale?: boolean;
   sold_count?: number;
   added_date?: string;
+  /** Delivery charge for an order of this product (default 350). */
+  delivery_fee?: number;
 };

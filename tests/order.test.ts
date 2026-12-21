@@ -108,6 +108,22 @@ describe("priceOrder", () => {
     expect(priced.verifiedItems[0]).toMatchObject({ product_name: "Phone Case", qty: 2 });
   });
 
+  it("charges the product's own delivery fee, once per order", () => {
+    const priced = priceOrder(
+      [{ product_id: "p1", qty: 2 }],
+      [product({ delivery_fee: 510 })]
+    );
+    expect(priced.shipping).toBe(510);
+    expect(priced.total).toBe(2400 + 510);
+  });
+
+  it("falls back to the default fee when a product has none", () => {
+    for (const delivery_fee of [null, undefined, "abc"]) {
+      const priced = priceOrder([{ product_id: "p1", qty: 1 }], [product({ delivery_fee })]);
+      expect(priced.shipping).toBe(SHIPPING_FEE);
+    }
+  });
+
   it("coerces numeric strings returned by Postgres", () => {
     const priced = priceOrder(
       [{ product_id: "p1", qty: 1 }],
