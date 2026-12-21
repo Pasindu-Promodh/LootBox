@@ -116,10 +116,13 @@ describe("priceOrder", () => {
     expect(priced.total).toBe(1200 + SHIPPING_FEE);
   });
 
-  it("rejects missing and out-of-stock products", () => {
+  it("rejects missing, hidden and out-of-stock products", () => {
     expect(() => priceOrder([{ product_id: "nope", qty: 1 }], [product()])).toThrow(
-      /no longer exists/
+      /no longer available/
     );
+    expect(() =>
+      priceOrder([{ product_id: "p1", qty: 1 }], [product({ hidden: true })])
+    ).toThrow(/no longer available/);
     expect(() =>
       priceOrder([{ product_id: "p1", qty: 1 }], [product({ in_stock: false })])
     ).toThrow(/out of stock/);

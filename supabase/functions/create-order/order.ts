@@ -24,6 +24,8 @@ export interface ProductRow {
   in_stock: boolean;
   /** null = stock isn't tracked for this product (in_stock flag only). */
   stock?: number | null;
+  /** Hidden from the storefront (supabase-sql/hidden_products.sql). */
+  hidden?: boolean;
 }
 
 export const SHIPPING_FEE = 350;
@@ -124,7 +126,9 @@ export function priceOrder(items: CartItem[], products: ProductRow[]) {
 
   const verifiedItems = items.map((item) => {
     const product = products.find((p) => p.id === item.product_id);
-    if (!product) throw new ValidationError("A product in your cart no longer exists");
+    if (!product || product.hidden) {
+      throw new ValidationError("A product in your cart is no longer available");
+    }
     if (!product.in_stock) throw new ValidationError(`${product.name} is out of stock`);
     if (product.stock != null && product.stock < item.qty) {
       throw new ValidationError(
