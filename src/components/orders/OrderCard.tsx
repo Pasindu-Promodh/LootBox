@@ -20,6 +20,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { getLatestOrderStatus } from "../../utils/orderStatus";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
+import LocalShippingIcon from "@mui/icons-material/LocalShipping";
 import { useState } from "react";
 import { supabase } from "../../supabase";
 import { useNotification } from "../../context/NotificationContext";
@@ -164,6 +165,38 @@ const OrderCard: React.FC<Props> = ({
             </Typography>
           </Box>
         </Box>
+
+        {order.tracking_number && latestStatus !== "cancelled" && (
+          <Box
+            display="flex"
+            alignItems="center"
+            gap={1}
+            mt={1.5}
+            px={1.5}
+            py={1}
+            sx={{ backgroundColor: "grey.100", borderRadius: 2 }}
+          >
+            <LocalShippingIcon fontSize="small" color="primary" />
+            <Typography variant="body2" color="text.secondary">
+              Tracking number:
+            </Typography>
+            <Typography variant="body2" fontWeight={700}>
+              {order.tracking_number}
+            </Typography>
+            <Tooltip title="Copy tracking number">
+              <IconButton
+                size="small"
+                onClick={async () => {
+                  await copyToClipboard(order.tracking_number!);
+                  showNotification("Tracking number copied", "success");
+                }}
+                aria-label="Copy tracking number"
+              >
+                <ContentCopyIcon fontSize="inherit" />
+              </IconButton>
+            </Tooltip>
+          </Box>
+        )}
 
         <Divider sx={{ my: 2 }} />
 

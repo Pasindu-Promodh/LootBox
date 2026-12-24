@@ -36,4 +36,6 @@ export interface Order {
   phone1: string;
   phone2: string;
   payment_method: string;
+  /** Courier tracking number, saved by the bot when the distributor sends it. */
+  tracking_number?: string | null;
 }
