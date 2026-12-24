@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - main
+  # Rebuild nightly so product pages made by the bot get their own static page
+  # (title, photo preview for Facebook/WhatsApp links, Google listing).
+  schedule:
+    - cron: "30 20 * * *" # 02:00 Sri Lanka time
+  # Adds a "Run workflow" button on GitHub for an instant rebuild.
+  workflow_dispatch:
 
 jobs:
   build:
