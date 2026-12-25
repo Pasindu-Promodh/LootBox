@@ -1,5 +1,12 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 import { supabase } from "./supabase";
+import GoogleSignInDialog from "./components/GoogleSignInDialog";
 import type { Session, User } from "@supabase/supabase-js";
 
 interface AuthContextType {
@@ -18,6 +25,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   const [session, setSession] = useState<Session | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const closeDialog = useCallback(() => setDialogOpen(false), []);
 
   useEffect(() => {
     // Get initial session
@@ -39,7 +48,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     return () => subscription.unsubscribe();
   }, []);
 
+  // Opens the "Sign in to Pickio" dialog with Google's own button, so the
+  // Google popup names pickio.lk rather than the Supabase project address.
   const signIn = async () => {
+    setDialogOpen(true);
+  };
+
+  // The previous redirect flow, kept as a fallback inside the dialog.
+  const signInWithRedirect = async () => {
     try {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
@@ -56,7 +72,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       if (error) throw error;
     } catch (error) {
       console.error("Error signing in:", (error as Error).message);
-      throw error;
     }
   };
 
@@ -88,7 +103,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     signOut,
   };
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={value}>
+      {children}
+      <GoogleSignInDialog
+        open={dialogOpen}
+        onClose={closeDialog}
+        onFallback={signInWithRedirect}
+      />
+    </AuthContext.Provider>
+  );
 };
 
 export const useAuth = () => {
