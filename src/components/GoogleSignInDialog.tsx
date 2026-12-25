@@ -123,6 +123,13 @@ function SignInBody({
             {message}
           </Typography>
         )}
+        <Typography variant="caption" color="text.secondary" align="center" component="p" sx={{ mb: 0.5 }}>
+          By continuing you agree to our{" "}
+          <Link href="/privacy" target="_blank" rel="noopener">
+            privacy policy
+          </Link>
+          .
+        </Typography>
         <Typography variant="caption" color="text.secondary" align="center" component="p">
           Trouble signing in?{" "}
           <Link component="button" type="button" onClick={onFallback}>

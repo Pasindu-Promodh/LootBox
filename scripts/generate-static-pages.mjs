@@ -23,6 +23,7 @@ const STATIC_ROUTES = [
   { path: "orders", title: "My Orders | Pickio", noindex: true },
   { path: "profile", title: "Profile | Pickio", noindex: true },
   { path: "checkout", title: "Checkout | Pickio", noindex: true },
+  { path: "privacy", title: "Privacy Policy | Pickio", description: "How Pickio collects, uses and protects your personal information." },
 ];
 
 function loadEnv() {
@@ -152,7 +153,7 @@ for (const p of products) {
   );
 }
 
-const sitemapUrls = [`${SITE_URL}/`, `${SITE_URL}/shop`, ...products.map((p) => `${SITE_URL}/product/${encodeURIComponent(p.id)}`)];
+const sitemapUrls = [`${SITE_URL}/`, `${SITE_URL}/shop`, `${SITE_URL}/privacy`, ...products.map((p) => `${SITE_URL}/product/${encodeURIComponent(p.id)}`)];
 writeFileSync(
   join(DIST, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls

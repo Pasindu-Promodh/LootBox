@@ -15,6 +15,7 @@ const ProductPage = lazy(() => import("./pages/ProductPage"));
 const MyOrders = lazy(() => import("./pages/MyOrders"));
 const CheckoutPage = lazy(() => import("./pages/CheckoutPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
+const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
 
 // Context Providers
 import { NotificationProvider } from './context/NotificationContext';
@@ -64,6 +65,7 @@ function App() {
                       <Route path="/product/:productId" element={<ProductPage />} />
                       <Route path="/orders" element={<MyOrders />} />
                       <Route path="/checkout" element={<CheckoutPage/>} />
+                      <Route path="/privacy" element={<PrivacyPage />} />
                       <Route path="*" element={<NotFoundPage />} />
                     </Routes>
                     </Suspense>

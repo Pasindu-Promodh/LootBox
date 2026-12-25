@@ -51,6 +51,9 @@ export default function Footer() {
               <Link component={RouterLink} to="/orders" color="inherit" underline="hover">
                 My Orders
               </Link>
+              <Link component={RouterLink} to="/privacy" color="inherit" underline="hover">
+                Privacy Policy
+              </Link>
             </Stack>
           </Box>
 
